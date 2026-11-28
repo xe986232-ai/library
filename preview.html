@@ -49,6 +49,7 @@ main { flex: 1; display: flex; align-items: center; padding: 28px 0 48px; }
 .info .desc { margin: 0 0 18px; color: var(--mist); font-size: clamp(15px, 2.4vw, 19px); max-width: 38ch; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
 .chips span { font-size: 13.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+.chips span.soon { color: #05060c; background: #fff; border-color: #fff; font-weight: 600; }
 .btn { display: inline-block; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center; padding: 12px 28px; border-radius: 999px; background: #fff; color: #05060c; border: 1px solid #fff; transition: transform .2s, background .2s; }
 .btn:hover { background: #e8ecf5; transform: translateY(-1px); }
 .btn.off { background: transparent; color: var(--mist); border-color: var(--line); font-weight: 400; cursor: not-allowed; transform: none; }
@@ -125,6 +126,7 @@ document.getElementById("tag").textContent = a.tag;
 document.getElementById("name").textContent = a.name;
 document.getElementById("desc").textContent = a.desc;
 document.getElementById("cat").textContent = a.tag.split("·")[1].trim();
+if (id !== "ios") { const c = document.createElement("span"); c.className = "soon"; c.textContent = "Segera"; document.getElementById("cat").parentNode.append(c); }
 const ph = document.getElementById("phone"), themesEl = document.getElementById("themes");
 const THEMES = { gelap: "Gelap", terang: "Terang", custom: "Custom" };
 // Aplikasi musik punya 3 tema. Isi screenshot tiap tema di "shots" (gelap / terang / custom).
