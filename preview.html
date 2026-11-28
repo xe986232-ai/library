@@ -88,7 +88,8 @@ main { flex: 1; display: flex; align-items: center; padding: 28px 0 48px; }
 .soon-only { display: none; width: 100%; text-align: center; font-size: clamp(36px, 9vw, 72px); font-weight: 800; letter-spacing: -.02em; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
 html.soon .grid, html.soon .others { display: none; }
 html.soon .soon-only { display: block; }
-html.soon main { align-items: center; justify-content: center; }
+html.soon header, html.soon footer { display: none; }
+html.soon main { align-items: center; justify-content: center; min-height: 100svh; padding: 0; }
 footer { position: relative; z-index: 1; padding: 20px 0 28px; color: var(--mist); font-size: 14px; border-top: 1px solid var(--line); }
 </style>
 </head>
