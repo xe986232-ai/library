@@ -642,7 +642,7 @@ let swapT = 0, first = true;
 function apply(id) {
   const a = APPS[id];
   pv.style.setProperty("--c1", a.c1); pv.style.setProperty("--c2", a.c2);
-  document.getElementById("pvTag").textContent = a.tag;
+  document.getElementById("pvTag").textContent = a.tag + (id === "ios" ? "" : " · Segera");
   document.getElementById("pvName").textContent = a.name;
   document.getElementById("pvDesc").textContent = a.desc;
   document.getElementById("pvBg").style.backgroundImage = /^data:image|\.(png|jpe?g|webp)(\?|$)/i.test(a.media) ? 'url("' + a.media + '")' : "none";
@@ -655,7 +655,7 @@ function apply(id) {
     phScr.append(m);
   } else {
     const d = document.createElement("div"); d.className = "ph-ph";
-    d.innerHTML = "<b></b>Preview coming soon"; d.querySelector("b").textContent = a.name;
+    d.innerHTML = "<b></b>Segera"; d.querySelector("b").textContent = a.name;
     phScr.append(d);
   }
   dl.hidden = !a.href; if (a.href) dl.href = a.href;
