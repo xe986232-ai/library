@@ -479,53 +479,6 @@ footer a:hover { color: var(--ink); }
 .pv { top: calc(var(--u) * 16px); }
 .preview { padding-top: 110px; }
 
-/* Aurora di background preview (ringan: hanya transform, tanpa blur filter) */
-.pv { overflow: hidden; }
-.pv > * { position: relative; z-index: 1; }
-.pv::before, .pv::after {
-  content: ""; position: absolute; z-index: 0; pointer-events: none;
-  left: -25%; right: -25%; top: 18%; bottom: -30%;
-  -webkit-mask: linear-gradient(to top, #000 25%, rgba(0,0,0,.6) 55%, transparent 92%);
-          mask: linear-gradient(to top, #000 25%, rgba(0,0,0,.6) 55%, transparent 92%);
-  will-change: transform;
-}
-.pv::before {
-  background:
-    radial-gradient(38% 55% at 22% 78%, color-mix(in srgb, var(--c1, #19b8ff) 85%, transparent), transparent 70%),
-    radial-gradient(42% 60% at 68% 70%, color-mix(in srgb, var(--c2, #2d5bff) 80%, transparent), transparent 70%),
-    radial-gradient(30% 45% at 48% 90%, rgba(123,75,255,.55), transparent 70%);
-  opacity: .75; mix-blend-mode: screen;
-  animation: aurA 16s ease-in-out infinite alternate;
-}
-.pv::after {
-  background:
-    linear-gradient(100deg, transparent 18%, color-mix(in srgb, var(--c1, #19b8ff) 55%, transparent) 32%, transparent 46%),
-    linear-gradient(80deg, transparent 50%, color-mix(in srgb, var(--c2, #2d5bff) 50%, transparent) 64%, transparent 78%);
-  opacity: .5; mix-blend-mode: screen;
-  animation: aurB 11s ease-in-out infinite alternate;
-}
-@keyframes aurA { from { transform: translate3d(-6%, 4%, 0) scale(1); } to { transform: translate3d(7%, -5%, 0) scale(1.18); } }
-@keyframes aurB { from { transform: translate3d(8%, 0, 0) skewX(-10deg); } to { transform: translate3d(-10%, -3%, 0) skewX(8deg); } }
-
-/* Aurora: dipasang di area layar yang terlihat */
-.pv::before, .pv::after {
-  top: calc(var(--u) * 20px); bottom: auto; height: calc(var(--u) * 240px);
-  -webkit-mask: linear-gradient(to bottom, transparent, #000 40%, #000 62%, transparent);
-          mask: linear-gradient(to bottom, transparent, #000 40%, #000 62%, transparent);
-}
-.pv::before {
-  background:
-    radial-gradient(34% 60% at 20% 55%, var(--c1, #19b8ff), transparent 72%),
-    radial-gradient(38% 65% at 70% 50%, var(--c2, #2d5bff), transparent 72%),
-    radial-gradient(28% 50% at 46% 70%, #7b4bff, transparent 72%);
-  opacity: .8;
-}
-.pv::after {
-  background:
-    linear-gradient(100deg, transparent 15%, var(--c1, #19b8ff) 30%, transparent 46%),
-    linear-gradient(80deg, transparent 52%, var(--c2, #2d5bff) 66%, transparent 80%);
-  opacity: .45;
-}
 .pv-dl[hidden] { display: none; }
 
 .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

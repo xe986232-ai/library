@@ -14,13 +14,6 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body { background: var(--void); color: var(--ink); font-family: var(--font); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; min-height: 100svh; display: flex; flex-direction: column; position: relative; }
-body::before, body::after { content: ""; position: fixed; z-index: 0; pointer-events: none; left: -30%; right: -30%; bottom: -25%; height: 70%; mix-blend-mode: screen; will-change: transform;
-  -webkit-mask: linear-gradient(to top, #000 20%, transparent 95%); mask: linear-gradient(to top, #000 20%, transparent 95%); }
-body::before { background: radial-gradient(36% 60% at 22% 70%, var(--c1), transparent 72%), radial-gradient(40% 65% at 72% 62%, var(--c2), transparent 72%); opacity: .45; animation: aA 16s ease-in-out infinite alternate; }
-body::after { background: linear-gradient(100deg, transparent 18%, var(--c1) 32%, transparent 46%), linear-gradient(80deg, transparent 52%, var(--c2) 66%, transparent 80%); opacity: .22; animation: aB 11s ease-in-out infinite alternate; }
-@keyframes aA { from { transform: translate3d(-6%,4%,0) scale(1); } to { transform: translate3d(7%,-5%,0) scale(1.15); } }
-@keyframes aB { from { transform: translate3d(8%,0,0) skewX(-10deg); } to { transform: translate3d(-10%,-3%,0) skewX(8deg); } }
-@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
 .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; position: relative; z-index: 1; }
 header { padding: 22px 0 0; }
 header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
