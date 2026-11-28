@@ -84,6 +84,11 @@ main { flex: 1; display: flex; align-items: center; padding: 28px 0 48px; }
   .others { margin-top: 28px; padding-top: 18px; } .others span { width: 100%; text-align: center; margin: 0 0 2px; }
   .others a { font-size: 13px; }
 }
+/* Aplikasi selain Music Player: halaman bersih, hanya tulisan "Segera" */
+.soon-only { display: none; width: 100%; text-align: center; font-size: clamp(36px, 9vw, 72px); font-weight: 800; letter-spacing: -.02em; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+html.soon .grid, html.soon .others { display: none; }
+html.soon .soon-only { display: block; }
+html.soon main { align-items: center; justify-content: center; }
 footer { position: relative; z-index: 1; padding: 20px 0 28px; color: var(--mist); font-size: 14px; border-top: 1px solid var(--line); }
 </style>
 </head>
@@ -93,6 +98,7 @@ footer { position: relative; z-index: 1; padding: 20px 0 28px; color: var(--mist
   <a class="back" href="index.html#apps">&larr; Semua aplikasi</a>
 </div></header>
 <main><div class="wrap">
+  <div class="soon-only" id="soonOnly">Segera</div>
   <div class="grid">
     <div class="stage">
       <div class="phone" id="phone"></div>
@@ -126,7 +132,7 @@ document.getElementById("tag").textContent = a.tag;
 document.getElementById("name").textContent = a.name;
 document.getElementById("desc").textContent = a.desc;
 document.getElementById("cat").textContent = a.tag.split("·")[1].trim();
-if (id !== "ios") { const c = document.createElement("span"); c.className = "soon"; c.textContent = "Segera"; document.getElementById("cat").parentNode.append(c); }
+if (id !== "ios") root.classList.add("soon");
 const ph = document.getElementById("phone"), themesEl = document.getElementById("themes");
 const THEMES = { gelap: "Gelap", terang: "Terang", custom: "Custom" };
 // Aplikasi musik punya 3 tema. Isi screenshot tiap tema di "shots" (gelap / terang / custom).
