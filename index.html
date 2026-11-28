@@ -593,7 +593,7 @@ a.go.dl.off { background: transparent; color: var(--mist); border-color: var(--l
       </div>
       <div class="feature">
         <span class="app" style="--c1:#6ee79a;--c2:#159a45"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="17" r="2.6"/><circle cx="17" cy="15" r="2.6"/><path d="M10.1 17V6l9.5-2v11"/></svg></span>
-        <div><h3>Melvox V1</h3><p>Pemutar musik, versi awal.</p><div class="btnrow"><a class="go" href="preview.html?app=mv1">Lihat preview</a><a class="go dl" data-dl="mv1" href="#" download>Unduh</a></div></div>
+        <div><h3>Melvox V1</h3><p>Pemutar musik, versi awal.</p><div class="btnrow"><a class="go" href="preview.html?app=mv1">Lihat preview</a><a class="go dl" href="https://melvocofficial.vercel.app/" target="_blank" rel="noopener">Open</a></div></div>
       </div>
     </div>
   </section>
@@ -633,7 +633,7 @@ const APPS = {
     desc: "Rekam layar HP dengan mudah." },
   mv2: { name: "Melvox V2", tag: "Android · Music", c1: "#5fb2ff", c2: "#1f55d6", media: "", href: "",
     desc: "Pemutar musik, versi terbaru." },
-  mv1: { name: "Melvox V1", tag: "Android · Music", c1: "#33e07a", c2: "#0f8f55", media: "", href: "",
+  mv1: { name: "Melvox V1", tag: "Android · Music", c1: "#33e07a", c2: "#0f8f55", media: "", href: "https://melvocofficial.vercel.app/", open: true,
     desc: "Pemutar musik, versi awal." }
 };
 const pv = document.getElementById("pv"), phScr = document.getElementById("phScr");
@@ -659,6 +659,8 @@ function apply(id) {
     phScr.append(d);
   }
   dl.hidden = !a.href; if (a.href) dl.href = a.href;
+  dl.textContent = a.open ? "Open" : "Download APK";
+  if (a.open) { dl.target = "_blank"; dl.rel = "noopener"; dl.removeAttribute("download"); } else { dl.removeAttribute("target"); dl.setAttribute("download", ""); }
 }
 function show(id) {
   btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === id)));
