@@ -48,8 +48,9 @@ a { color: inherit; }
   display: flex; justify-content: space-between; align-items: center;
   padding: calc(12px + env(safe-area-inset-top, 0px)) 24px 0; font-size: 15px;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; }
-.brand img { width: 32px; height: 32px; object-fit: contain; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 20px; line-height: 1.6; }
+.brand img { width: 30px; height: 30px; object-fit: contain; }
+@media (max-width: 640px) { .brand { font-size: 18px; } .brand img { width: 26px; height: 26px; } }
 .bar nav { display: flex; gap: 22px; }
 .bar nav a { text-decoration: none; color: var(--mist); }
 .bar nav a:hover { color: var(--ink); }
