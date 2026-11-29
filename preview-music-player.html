@@ -78,16 +78,15 @@ footer { padding: 20px 0 28px; color: var(--mist); font-size: 14px; border-top: 
 }
 .rl { padding: 0; border: 0; border-radius: 0; background: none; }
 
-/* Aurora / ambient light di belakang video: warna diambil dari warna dominan isi videonya */
-.aurora { position: absolute; inset: -26% -75%; z-index: 0; pointer-events: none; opacity: .9; transition: opacity .9s ease; }
-.mw.on .aurora { opacity: 1; }
-.aurora i { position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%; will-change: transform;
-  background: radial-gradient(closest-side, var(--ac) 0%, color-mix(in srgb, var(--ac) 62%, transparent) 40%, transparent 74%); animation: drift 16s ease-in-out infinite alternate; }
-.aurora i:nth-child(1) { --ac: var(--a1); left: 2%; top: 4%; }
-.aurora i:nth-child(2) { --ac: var(--a2); right: 0; bottom: 6%; animation-duration: 21s; animation-delay: -7s; }
-.aurora i:nth-child(3) { --ac: var(--a3); left: 26%; top: 30%; width: 52%; animation-duration: 18s; animation-delay: -3s; opacity: .85; }
-@keyframes drift { from { transform: translate3d(-6%, -4%, 0) scale(.92); } to { transform: translate3d(7%, 6%, 0) scale(1.1); } }
-@media (prefers-reduced-motion: reduce) { .aurora i { animation: none; } }
+/* Ambient light tipis di belakang video: glow statis mengikuti bentuk video, warna dari warna dominan videonya.
+   Hanya box-shadow (tanpa animasi, tanpa filter blur) supaya ringan. */
+.aurora { position: absolute; inset: 0; z-index: 0; border-radius: 20px; pointer-events: none; opacity: .5; transition: opacity .8s ease;
+  box-shadow:
+    -22px -16px 54px -10px color-mix(in srgb, var(--a1) 55%, transparent),
+    24px 20px 54px -10px color-mix(in srgb, var(--a2) 55%, transparent),
+    0 0 70px -14px color-mix(in srgb, var(--a3) 40%, transparent); }
+.mw.on .aurora { opacity: .8; }
+@media (max-width: 640px) { .aurora { border-radius: 14px; } }
 </style>
 </head>
 <body>
@@ -128,7 +127,7 @@ document.getElementById("logo").src = "data:image/png;base64,iVBORw0KGgoAAAANSUh
 const root = document.getElementById("presets"), vids = [];
 PRESETS.forEach(p => {
   const sec = document.createElement("section"); sec.className = "preset" + (p.side === "right" ? " rev" : "");
-  sec.innerHTML = '<div class="grid"><div class="mw"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="media"></div></div><div class="txt"><div class="pn"></div><h2></h2><p class="pd"></p><dl class="set"></dl></div></div>';
+  sec.innerHTML = '<div class="grid"><div class="mw"><div class="aurora" aria-hidden="true"></div><div class="media"></div></div><div class="txt"><div class="pn"></div><h2></h2><p class="pd"></p><dl class="set"></dl></div></div>';
   sec.querySelector(".pn").textContent = "Preset " + p.n;
   const mw = sec.querySelector(".mw");
   if (p.aurora) p.aurora.forEach((c, i) => mw.style.setProperty("--a" + (i + 1), c)); else mw.querySelector(".aurora").remove();
